@@ -1,0 +1,43 @@
+<style>
+    .update-container {
+        max-width: 600px;
+        margin: 50px auto;
+        background: #fff;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #1E1F29; }
+    .form-input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        font-family: 'Poppins', sans-serif;
+    }
+    .btn-save {
+        background: #D10024;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 12px;
+        cursor: pointer;
+        width: 100%;
+        font-weight: 600;
+    }
+</style>
+
+<div class="update-container">
+    <h2>Ma'lumotlarni tahrirlash</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }};
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn-save">O'zgarishlarni saqlash</button>
+    </form>
+</div>

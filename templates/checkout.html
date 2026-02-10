@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-8">
+            <h4 class="mb-4">Sizning buyurtmangiz</h4>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Mahsulot</th>
+                            <th>Soni</th>
+                            <th>Narxi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in cart_items %}
+                        <tr>
+                            <td>{{ item.product.title }}</td>
+                            <td>{{ item.quantity }} ta</td>
+                            <td>${{ item.product.price }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Umumiy hisob</h5>
+                    <hr>
+
+                    <form method="POST" class="mb-4">
+                        {% csrf_token %}
+                        <label class="form-label small text-muted">Promo-kod bormi?</label>
+                        <div class="input-group">
+                            <input type="text" name="promo_code" class="form-control shadow-none"
+                                   placeholder="Kodni kiriting" value="{{ typed_promo_code|default:'' }}">
+                            <button class="btn btn-dark" type="submit" name="apply_promo">Qo'llash</button>
+                        </div>
+
+                        {% if promo_error %}
+                            <small class="text-danger mt-1 d-block">{{ promo_error }}</small>
+                        {% endif %}
+                        {% if promo_success %}
+                            <small class="text-success mt-1 d-block">{{ promo_success }}</small>
+                        {% endif %}
+                    </form>
+
+                    <div class="summary-details">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Mahsulotlar summasi:</span>
+                            <span>${{ original_total }}</span>
+                        </div>
+
+                        {% if discount %}
+                        <div class="d-flex justify-content-between mb-2 text-success">
+                            <span>Chegirma ({{ discount }}%):</span>
+                            <span>-${{ savings }}</span>
+                        </div>
+                        {% endif %}
+
+                        <div class="d-flex justify-content-between mb-3 pt-2 border-top">
+                            <span class="fw-bold">To'lanadigan jami:</span>
+                            <strong class="text-danger fs-5">${{ total_price }}</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-4 p-2 bg-light rounded shadow-sm">
+                            <span class="small text-muted">Sizning balansingiz:</span>
+                            <span class="small fw-bold {% if user.balance < total_price %}text-danger{% else %}text-success{% endif %}">
+                                ${{ user.balance }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="final_total" value="{{ total_price }}">
+                        <input type="hidden" name="applied_coupon" value="{{ typed_promo_code }}">
+
+                        <button type="submit" name="confirm_payment"
+                                class="btn btn-danger w-100 py-2 fw-bold shadow-sm"
+                                {% if user.balance < total_price %}disabled{% endif %}>
+                            {% if user.balance < total_price %}
+                                Mablag' yetarli emas
+                            {% else %}
+                                To'lovni tasdiqlash
+                            {% endif %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+<!--        <div class="col-md-4">-->
+<!--            <div class="card shadow-sm">-->
+<!--                <div class="card-body">-->
+<!--                    <h5 class="card-title">Umumiy hisob</h5>-->
+<!--                    <hr>-->
+<!--                    <div class="d-flex justify-content-between mb-2">-->
+<!--                        <span>Jami summa:</span>-->
+<!--                        <strong>${{ total_price }}</strong>-->
+<!--                    </div>-->
+<!--                    <div class="d-flex justify-content-between mb-3 text-muted">-->
+<!--                        <span>Sizning balansingiz:</span>-->
+<!--                        <span>${{ user.balance }}</span>-->
+<!--                    </div>-->
+<!--                    <form method="POST">-->
+<!--                        {% csrf_token %}-->
+<!--                        <button type="submit" class="btn btn-danger btn-block w-100">-->
+<!--                            To'lovni tasdiqlash-->
+<!--                        </button>-->
+<!--                    </form>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - Electro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #D10024;
+            --dark-color: #1E1F29;
+            --light-bg: #F4F7F6;
+            --text-gray: #8D99AE;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        .profile-container {
+            max-width: 900px;
+            margin: 60px auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            padding: 20px;
+        }
+
+        /* Chap tomon dizayni */
+        .profile-sidebar {
+            background: #fff;
+            padding: 40px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 20px;
+        }
+
+        .avatar-circle {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            box-shadow: 0 8px 20px rgba(209, 0, 36, 0.3);
+        }
+
+        .profile-sidebar h3 {
+            font-size: 22px;
+            color: var(--dark-color);
+            margin: 15px 0 5px;
+            font-weight: 600;
+        }
+
+        .profile-sidebar p {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        .status-badge {
+            background: rgba(209, 0, 36, 0.1);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 25px 0;
+        }
+
+        /* O'ng tomon dizayni */
+        .profile-details {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .profile-details h2 {
+            font-size: 26px;
+            color: var(--dark-color);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .profile-details h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 50px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .info-card {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .info-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f8f8f8;
+            transition: 0.3s;
+        }
+
+        .info-group:hover {
+            padding-left: 10px;
+            border-bottom-color: var(--primary-color);
+        }
+
+        .info-label {
+            color: var(--text-gray);
+            font-weight: 400;
+            font-size: 15px;
+        }
+
+        .info-value {
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .btn-edit {
+            background: var(--dark-color);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 30px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-edit:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(209, 0, 36, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+                margin: 20px;
+            }
+        }
+    </style>
+    <div style="display: flex; justify-content: flex-end;">
+        <a href="{% url 'home' %}"><button>Chiqish</button></a>
+    </div>
+</head>
+<body>
+<div class="profile-container">
+    <div class="profile-sidebar">
+        <div class="avatar-wrapper">
+            <div class="avatar-circle">
+                <i class="fas fa-user-tie"></i>
+            </div>
+        </div>
+
+        <h3>{{ user.get_full_name|default:user.username }}</h3>
+        <span class="status-badge">Premium Foydalanuvchi</span>
+
+        <hr>
+        <p><i class="far fa-calendar-check" style="margin-right: 8px;"></i> A'zo bo'ldi: {{ user.date_joined|date:"Y" }}</p>
+    </div>
+
+    <div class="profile-details">
+        <h2>Shaxsiy Profil</h2>
+
+        <div class="info-card">
+            <div class="info-group">
+                <span class="info-label"><i class="fas fa-at"></i> Foydalanuvchi nomi</span>
+                <span class="info-value">@{{ user.username }}</span>
+            </div>
+
+            <div class="info-group">
+                <span class="info-label"><i class="fas fa-envelope"></i> Email manzil</span>
+                <span class="info-value">{{ user.email }}</span>
+            </div>
+
+            <div class="info-group">
+                <span class="info-label"><i class="fas fa-phone"></i> Telefon</span>
+                <span class="info-value">{{ user.profile.phone|default:"+998 -- --- -- --" }}</span>
+            </div>
+
+            <div class="info-group">
+                <span class="info-label"><i class="fas fa-map-marker-alt"></i> Manzil</span>
+                <span class="info-value">Toshkent, O'zbekiston</span>
+            </div>
+        </div>
+
+        <a href="{% url 'profile_update'%}" class="btn-edit">
+            <i class="fas fa-user-edit"></i> Ma'lumotlarni yangilash
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h2>Sizning savatchangiz</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Mahsulot</th>
+                <th>Soni</th>
+                <th>Narxi</th>
+                <th>Jami</th>
+                <th>Amal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.product.title }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>${{ item.product.price }}</td>
+                <td>${{ item.total_price }}</td>
+                <td>
+<!--                    <a href="{% url 'remove_from_cart' item.id %}" class="delete-btn"><i class="fa fa-close"></i></a>-->
+                    <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-danger">O'chirish</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Savatchangiz bo'sh.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3>Umumiy summa: ${{ total_sum }}</h3>
+    <a href="{% url 'products'  %}" class="btn btn-primary">Xaridni davom ettirish</a>
+    <a href="{% url 'checkout' %}" class="btn btn-success">To'lovga o'tish</a>
+</div>
+{% endblock %}
